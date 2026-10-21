@@ -9,7 +9,7 @@ function UniverseCard({ project, index, total }) {
     <CardReveal
       as="article"
       index={index}
-      className={`universe-card project-entry ${project.video || project.image ? "project-with-media" : ""}`}
+      className={`universe-card project-entry ${project.video || project.image || project.trailer ? "project-with-media" : ""}`}
       id={project.id}
       aria-labelledby={`${project.id}-title`}
     >
@@ -34,6 +34,22 @@ function UniverseCard({ project, index, total }) {
             <a href={project.video}>Download the {project.name} video</a>
           </ViewportVideo>
           <figcaption>{project.name} — project preview.</figcaption>
+        </figure>
+      )}
+      {project.trailer && (
+        <figure className="universe-preview">
+          <iframe
+            className="project-trailer"
+            src={project.trailer.embed}
+            title={`${project.name} official trailer`}
+            width="1280"
+            height="720"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+          <figcaption>{project.name} — official trailer.</figcaption>
         </figure>
       )}
       {project.image && (
@@ -86,11 +102,18 @@ function UniverseCard({ project, index, total }) {
             target="_blank"
             rel="noreferrer"
           >
-            Open project <Icon name="diagonal" />
+            {project.actionLabel || "Open project"} <Icon name="diagonal" />
             <span className="sr-only">
               : {project.name} (opens in a new tab)
             </span>
           </a>
+          {project.trailer && (
+            <a className="text-link universe-link" href={project.trailer.href}
+              target="_blank" rel="noreferrer">
+              Open trailer <Icon name="diagonal" />
+              <span className="sr-only">: {project.name} on YouTube (opens in a new tab)</span>
+            </a>
+          )}
         </div>
       )}
     </CardReveal>

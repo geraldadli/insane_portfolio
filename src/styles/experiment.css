@@ -235,6 +235,9 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 
 /* Compact two-column project gallery. The award fills the fourth festival slot. */
 .universe-nav { margin-bottom: 48px; }
+@media (min-width: 768px) {
+  .universe-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .universe-group { gap: 24px; padding-bottom: 64px; width: 100%; max-width: 1200px; margin-inline: auto; }
 .universe-cards { gap: 20px; align-items: stretch; }
 .universe-cards > .universe-card { padding: 20px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
@@ -243,6 +246,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 .project-entry .project-icon, .project-entry .project-icon svg { width: 24px; height: 24px; }
 .project-entry .universe-preview { margin: 0 0 16px; }
 .project-entry .universe-preview video { max-height: 240px; object-fit: contain; }
+.project-trailer { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: var(--media-radius); background: #000; }
 .project-entry .universe-preview img { aspect-ratio: 16 / 9; object-fit: contain; background: var(--bg); }
 .project-entry .universe-preview figcaption { margin-top: 8px; }
 .universe-cards h4 { font-size: 24px; line-height: 1.15; }
@@ -250,7 +254,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 .project-entry .universe-tagline { color: var(--subtle); font-size: 15px; line-height: 1.4; }
 .project-entry .universe-description { font-size: 16px; line-height: 1.5; }
 .project-entry .universe-flow { margin-top: 14px; padding-block: 12px; }
-.project-entry-action { margin-top: auto; padding-top: 10px; }
+.project-entry-action { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: auto; padding-top: 10px; }
 .project-entry-action .universe-link { margin-top: 0; }
 .universe-cards .award-feature { margin: 0; display: flex; }
 .universe-cards .award-feature figure { display: flex; flex-direction: column; align-items: stretch; gap: 16px; width: 100%; }
@@ -265,6 +269,10 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
   .project-entry:only-child .project-entry-heading { grid-column: 1; grid-row: 2 / 4; }
   .project-entry:only-child .project-entry-copy, .project-entry:only-child .project-entry-status { grid-column: 2; }
   .project-entry:only-child .universe-flow { margin-top: 0; border-top: 0; padding-top: 0; }
+  .project-entry.project-with-media:only-child .universe-preview { grid-column: 1; grid-row: 2 / 5; align-self: start; margin: 0; }
+  .project-entry.project-with-media:only-child .project-entry-heading { grid-column: 2; grid-row: 2; }
+  .project-entry.project-with-media:only-child .project-entry-copy { grid-column: 2; grid-row: 3; }
+  .project-entry.project-with-media:only-child .project-entry-action { grid-column: 2; grid-row: 4; }
 }
 @media (max-width: 767px) {
   .universe-cards > .universe-card { padding: 16px; }

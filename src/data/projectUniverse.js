@@ -125,4 +125,27 @@ export const projectUniverse = [
       },
     ],
   },
+  {
+    id: "hobby-projects",
+    chapter: "04",
+    theme: "Create",
+    name: "Hobby Projects",
+    projects: [
+      {
+        id: "jakarta-days",
+        icon: "gamepad",
+        name: "Jakarta Days",
+        tagline: "A campus-life adventure in Indonesia.",
+        trailer: {
+          embed: "https://www.youtube-nocookie.com/embed/-dCZXOt8rn0",
+          href: "https://youtu.be/-dCZXOt8rn0",
+        },
+        flow: ["Explore campus", "Attend classes", "Meet friends"],
+        description:
+          "Jakarta Days is a solo-developed 3D campus-life adventure set in Indonesia. Step into Sarah's university days: find your way around campus, attend classes, get to know your friends, and decide how to spend the time between activities.",
+        href: "https://geraldadli.itch.io/jakarta-days",
+        actionLabel: "View game",
+      },
+    ],
+  },
 ];
