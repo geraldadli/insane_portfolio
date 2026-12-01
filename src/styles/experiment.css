@@ -236,7 +236,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
 /* Compact two-column project gallery. The award fills the fourth festival slot. */
 .universe-nav { margin-bottom: 48px; }
 @media (min-width: 768px) {
-  .universe-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .universe-nav { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
 }
 .universe-group { gap: 24px; padding-bottom: 64px; width: 100%; max-width: 1200px; margin-inline: auto; }
 .universe-cards { gap: 20px; align-items: stretch; }

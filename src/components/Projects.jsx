@@ -135,7 +135,7 @@ export default function Projects() {
               Projects<span className="accent">.</span>
             </h2>
           </div>
-          <p>Festival projects, <span>course work</span>, and personal ideas.</p>
+          <p>Festival and hackathon projects, <span>course work</span>, and personal ideas.</p>
         </ScrollReveal>
         <nav className="universe-nav" aria-label="Project chapters">
           {projectUniverse.map((group) => (

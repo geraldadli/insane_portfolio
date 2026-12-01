@@ -148,4 +148,30 @@ export const projectUniverse = [
       },
     ],
   },
+  {
+    id: "hackathon-projects",
+    chapter: "05",
+    theme: "Build",
+    name: "Hackathon Projects",
+    projects: [
+      {
+        id: "lumina",
+        icon: "investigate",
+        name: "Lumina Scholarships",
+        tagline: "Verified scholarships for Indonesian students.",
+        image: {
+          src: "/images/lumina-cover.png",
+          alt: "Lumina Android screens showing verified scholarship listings and an on-device answer about application requirements.",
+          width: 1800,
+          height: 1200,
+          caption: "Build Hybrid AI 2026 · Android app preview",
+        },
+        flow: ["Find scholarships", "Check eligibility", "Save and track deadlines"],
+        description:
+          "Lumina is a free Android app built with Flutter and Firebase that helps Indonesian students find scholarships verified against official sources. Its assistant explains eligibility using Gemini Nano 4 on supported phones and can fall back to cloud AI with the student's permission. As project lead, I planned sprints, reviewed pull requests, and coordinated Android testing and submission.",
+        href: "https://github.com/geraldadli/lumina-scholarships",
+        actionLabel: "View source on GitHub",
+      },
+    ],
+  },
 ];
