@@ -1,8 +1,34 @@
 // Supplied project descriptions. Papers and publication results live in projects.js.
 export const projectUniverse = [
   {
-    id: "computer-festival",
+    id: "hackathon-projects",
     chapter: "01",
+    theme: "Build",
+    name: "Hackathon Projects",
+    projects: [
+      {
+        id: "lumina",
+        icon: "investigate",
+        name: "Lumina Scholarships",
+        tagline: "Verified scholarships for Indonesian students.",
+        image: {
+          src: "/images/lumina-cover.png",
+          alt: "Lumina Android screens showing verified scholarship listings and an on-device answer about application requirements.",
+          width: 1800,
+          height: 1200,
+          caption: "Build Hybrid AI 2026 · Android app preview",
+        },
+        flow: ["Find scholarships", "Check eligibility", "Save and track deadlines"],
+        description:
+          "Lumina is a free Android app built with Flutter and Firebase that helps Indonesian students find scholarships verified against official sources. Its assistant explains eligibility using Gemini Nano 4 on supported phones and can fall back to cloud AI with the student's permission. As project lead, I planned sprints, reviewed pull requests, and coordinated Android testing and submission.",
+        href: "https://github.com/geraldadli/lumina-scholarships",
+        actionLabel: "View source on GitHub",
+      },
+    ],
+  },
+  {
+    id: "computer-festival",
+    chapter: "02",
     theme: "Show",
     name: "Computer Festival",
     projects: [
@@ -52,7 +78,7 @@ export const projectUniverse = [
   },
   {
     id: "course-projects",
-    chapter: "02",
+    chapter: "03",
     theme: "Learn",
     name: "Course Projects",
     projects: [
@@ -106,7 +132,7 @@ export const projectUniverse = [
   },
   {
     id: "dream-projects",
-    chapter: "03",
+    chapter: "04",
     theme: "Dream",
     name: "Dream Projects",
     projects: [
@@ -127,7 +153,7 @@ export const projectUniverse = [
   },
   {
     id: "hobby-projects",
-    chapter: "04",
+    chapter: "05",
     theme: "Create",
     name: "Hobby Projects",
     projects: [
@@ -145,32 +171,6 @@ export const projectUniverse = [
           "Jakarta Days is a solo-developed 3D campus-life adventure set in Indonesia. Step into Sarah's university days: find your way around campus, attend classes, get to know your friends, and decide how to spend the time between activities.",
         href: "https://geraldadli.itch.io/jakarta-days",
         actionLabel: "View game",
-      },
-    ],
-  },
-  {
-    id: "hackathon-projects",
-    chapter: "05",
-    theme: "Build",
-    name: "Hackathon Projects",
-    projects: [
-      {
-        id: "lumina",
-        icon: "investigate",
-        name: "Lumina Scholarships",
-        tagline: "Verified scholarships for Indonesian students.",
-        image: {
-          src: "/images/lumina-cover.png",
-          alt: "Lumina Android screens showing verified scholarship listings and an on-device answer about application requirements.",
-          width: 1800,
-          height: 1200,
-          caption: "Build Hybrid AI 2026 · Android app preview",
-        },
-        flow: ["Find scholarships", "Check eligibility", "Save and track deadlines"],
-        description:
-          "Lumina is a free Android app built with Flutter and Firebase that helps Indonesian students find scholarships verified against official sources. Its assistant explains eligibility using Gemini Nano 4 on supported phones and can fall back to cloud AI with the student's permission. As project lead, I planned sprints, reviewed pull requests, and coordinated Android testing and submission.",
-        href: "https://github.com/geraldadli/lumina-scholarships",
-        actionLabel: "View source on GitHub",
       },
     ],
   },
