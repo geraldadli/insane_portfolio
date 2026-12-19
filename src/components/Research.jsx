@@ -13,12 +13,10 @@ export default function Research() {
       <div className="container">
         <ScrollReveal className="section-heading">
           <div>
-            <p className="eyebrow">MY RESEARCH</p>
             <h2 id="research-title">
               Research & papers<span className="accent">.</span>
             </h2>
           </div>
-          <p>Studies in <span>applied machine learning</span>.</p>
         </ScrollReveal>
         <div className="research-card-grid">
           {[...projects, ...otherResearch].map((paper, index) => (
@@ -26,6 +24,7 @@ export default function Research() {
               <article
                 className="universe-card research-paper"
                 id={`project-${paper.number}`}
+                  tabIndex={-1}
                 aria-labelledby={`paper-${paper.number}-title`}
               >
                 <div className="universe-card-meta">

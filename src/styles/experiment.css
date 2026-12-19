@@ -80,6 +80,67 @@ body { font-size: var(--body-size); line-height: 1.5; font-optical-sizing: none;
 .credentials-strip span { display: flex; flex-direction: column; align-items: flex-start; font-size: 10px; text-transform: uppercase; gap: 8px; }
 .credentials-strip span::before { display: none; }
 .credentials-strip strong { color: var(--text); font-size: 30px; letter-spacing: -.05em; font-weight: 650; }
+.portfolio-intro {
+  padding-block: clamp(38px, 4.5vw, 70px) clamp(16px, 2vw, 26px);
+}
+.portfolio-intro-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.portfolio-intro-role .status-dot {
+  background: var(--accent);
+}
+.portfolio-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+}
+.portfolio-intro h1 {
+  font-size: clamp(52px, 8.3vw, 128px);
+  font-weight: 730;
+  letter-spacing: -.075em;
+  line-height: .94;
+}
+.portfolio-intro h1 span {
+  color: var(--accent);
+}
+.portfolio-intro-profile {
+  color: var(--muted);
+  max-width: 36ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.55;
+}
+.portfolio-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 9px;
+}
+.portfolio-intro-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+.portfolio-intro-links a:hover,
+.portfolio-intro-links .portfolio-intro-work {
+  color: var(--accent);
+}
+.portfolio-intro-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 .statement, .contact-section { --text: #111; --accent: #111; }
 .statement { background: #bbff36; color: #111; }
 .statement .eyebrow, .statement-bottom { color: #344415; }
@@ -164,6 +225,20 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 2px solid 
   .nav-links a { font-size: 9px; white-space: nowrap; }
   .nav-links a::before, .nav-links a::after { content: none; }
   .hero { padding-top: 42px; }
+  .portfolio-intro {
+    padding-block: 32px 22px;
+  }
+  .portfolio-intro-role {
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+  .portfolio-intro-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .portfolio-intro h1 {
+    font-size: clamp(44px, 11.8vw, 85px);
+  }
   .hero-kicker { margin-bottom: 26px; }
   .hero-kicker .eyebrow { font-size: 9px; }
   .hero-kicker > p:last-child { display: none; }

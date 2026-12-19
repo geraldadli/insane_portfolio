@@ -17,7 +17,6 @@ export default function GitHubActivity() {
       <div className="container">
         <ScrollReveal className="section-heading">
           <div>
-            <p className="eyebrow">MY CODING ACTIVITY</p>
             <h2 id="github-title">
               GitHub activity<span className="accent">.</span>
             </h2>

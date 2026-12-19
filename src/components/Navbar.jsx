@@ -1,13 +1,37 @@
 import { useEffect, useState } from "react";
 import Icon from "./ui/Icon";
 
-export default function Navbar() {
+const navigation = [
+  { id: "home", label: "Overview", icon: "dashboard" },
+  { id: "work", label: "Projects", icon: "folder" },
+  { id: "research", label: "Research", icon: "investigate" },
+  { id: "about", label: "Profile", icon: "profile" },
+  { id: "skills", label: "Skills", icon: "code" },
+  { id: "certificates", label: "Certificates", icon: "certificate" },
+  { id: "github", label: "Coding activity", icon: "pulse" },
+  { id: "contact", label: "Contact", icon: "mail" },
+];
+
+const dock = [{ ...navigation[0], label: "Home" }, navigation[1], navigation[2], navigation[3], navigation[7]];
+
+function Menu({ items, screen }) {
+  return items.map(({ id, label, icon }) => (
+    <a key={id} href={`#${id}`} title={label} aria-current={screen === id ? "page" : undefined}>
+      <Icon name={icon} />
+      <span>{label}</span>
+    </a>
+  ));
+}
+
+export default function Navbar({ screen, title }) {
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || "dark",
   );
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
@@ -17,31 +41,33 @@ export default function Navbar() {
       /* Keep working without storage. */
     }
   }
+
   return (
-    <header className="site-header">
-      <nav className="container nav" aria-label="Main navigation">
-        <a className="wordmark" href="#home" aria-label="Gerald Adli, home">
-          <img src="/favicon.svg" width="48" height="48" alt="" />
+    <>
+      <aside className="portfolio-sidebar">
+        <a className="portfolio-brand" href="#home" aria-label="Gerald Adli, overview">
+          Gerald Adli
         </a>
-        <div className="nav-links">
-          <a href="#about">About</a>
-          <a href="#work">Projects</a>
-          <a href="#research">Research</a>
-          <a href="#skills">Skills</a>
-          <a href="#certificates">Certificates</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div className="nav-actions">
-          <a className="nav-contact" href="#contact">Let’s talk <Icon name="diagonal" /></a>
+        <nav className="portfolio-sidebar-links" aria-label="Portfolio navigation">
+          <Menu items={navigation} screen={screen} />
+        </nav>
+      </aside>
+      <header className="portfolio-topbar">
+        <div className="portfolio-topbar-inner">
+          <span className="portfolio-current">{title}</span>
           <button
-            className="icon-button theme-toggle"
+            type="button"
+            className="portfolio-theme"
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           >
-            <Icon name={theme === "light" ? "moon" : "sun"} />
+            <Icon name={theme === "light" ? "moon" : "sun"} width="18" height="18" />
           </button>
         </div>
+      </header>
+      <nav className="portfolio-dock" aria-label="Portfolio navigation">
+        <Menu items={dock} screen={screen} />
       </nav>
-    </header>
+    </>
   );
 }

@@ -1,62 +1,32 @@
 import Icon from "./ui/Icon";
-import ScrollReveal from "./motion/ScrollReveal";
+
+const channels = [
+  { name: "Email", detail: "geraldadli4@gmail.com", href: "mailto:geraldadli4@gmail.com", icon: "mail" },
+  { name: "WhatsApp", detail: "+62 822 6883 8232", href: "https://wa.me/6282268838232", icon: "chat", external: true },
+];
+
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="contact-section"
-      aria-labelledby="contact-title"
-    >
-      <div className="container contact-inner">
-        <ScrollReveal>
-          <p className="eyebrow">CONTACT</p>
-        </ScrollReveal>
-        <ScrollReveal distance={50}>
-          <h2 id="contact-title">
-            Let’s work
-            <br />
-            together.
-          </h2>
-        </ScrollReveal>
-        <ScrollReveal>
-          <p className="contact-story-copy">
-            Have a project or research idea? Email me or send a WhatsApp
-            message.
-          </p>
-        </ScrollReveal>
-        <ScrollReveal distance={20} className="contact-actions">
-          <div>
-            <a
-              className="button button-primary"
-              href="mailto:geraldadli4@gmail.com"
-            >
-              Email me <Icon name="diagonal" />
-            </a>
-            <a className="contact-email" href="mailto:geraldadli4@gmail.com">
-              geraldadli4@gmail.com
-            </a>
-          </div>
-          <div>
-            <a
-              className="button button-primary"
-              href="https://wa.me/6282268838232"
-              target="_blank"
-              rel="noreferrer"
-            >
-              WhatsApp me <Icon name="diagonal" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-            <a
-              className="contact-email"
-              href="https://wa.me/6282268838232"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp +62 822 6883 8232 (opens in a new tab)"
-            >
-              +62 822 6883 8232
-            </a>
-          </div>
-        </ScrollReveal>
+    <section id="contact" aria-labelledby="contact-title">
+      <header className="portfolio-detail-header">
+        <h2 id="contact-title" className="portfolio-screen-title">Contact</h2>
+        <p className="portfolio-screen-subtitle">Have a project or research idea? Get in touch.</p>
+      </header>
+      <div className="portfolio-info-grid">
+        {channels.map(({ name, detail, href, icon, external }) => (
+          <a
+            key={name}
+            className="portfolio-info-card portfolio-contact-option"
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noreferrer" : undefined}
+          >
+            <span className="portfolio-contact-icon"><Icon name={icon} /></span>
+            <span><strong>{name}</strong><small>{detail}</small></span>
+            <Icon name="diagonal" width="16" height="16" />
+            {external && <span className="sr-only">(opens in a new tab)</span>}
+          </a>
+        ))}
       </div>
     </section>
   );

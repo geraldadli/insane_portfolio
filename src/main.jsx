@@ -5,6 +5,9 @@ import "./index.css";
 import "./styles/story.css";
 import "./styles/universe.css";
 import "./styles/experiment.css";
+import "./styles/project-widget.css";
+import "./styles/portfolio-shell.css";
+import "./styles/portfolio-overview.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

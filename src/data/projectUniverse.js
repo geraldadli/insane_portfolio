@@ -11,6 +11,7 @@ export const projectUniverse = [
         icon: "investigate",
         name: "Lumina Scholarships",
         tagline: "Verified scholarships for Indonesian students.",
+        previewLabel: "Mobile preview",
         image: {
           src: "/images/lumina-cover.png",
           alt: "Lumina Android screens showing verified scholarship listings and an on-device answer about application requirements.",
@@ -57,6 +58,20 @@ export const projectUniverse = [
         icon: "trend",
         name: "Sentiment Market Analysis",
         tagline: "Analyze financial tweets.",
+        previews: {
+          mobile: {
+            image: "/images/previews/sentiment-mobile.webp",
+            alt: "The sentiment analyzer on a phone, with the Single Tweet form stacked above the empty prediction panel.",
+            width: 390,
+            height: 1024,
+          },
+          web: {
+            image: "/images/previews/sentiment-web.webp",
+            alt: "The sentiment analyzer on desktop, with a demo video beside the empty Single Tweet form and validation metrics above.",
+            width: 1280,
+            height: 853,
+          },
+        },
         flow: ["Financial text", "DistilBERT", "Sentiment"],
         description:
           "Classifies financial tweets as Bullish, Bearish, or Neutral, with confidence scores and single or batch analysis.",
@@ -101,6 +116,7 @@ export const projectUniverse = [
         description:
           "Built for the Speech Recognition course. Classifies emotions in speech and shows the results with animations.",
         href: "https://github.com/geraldadli/speech-emotion-recognition",
+        actionLabel: "View source on GitHub",
       },
       {
         id: "superhoop",
@@ -111,12 +127,14 @@ export const projectUniverse = [
         description:
           "Built for the Embedded System course. Uses Arduino sensors to track scores on a website, with sounds and animations.",
         href: "https://github.com/MakiKainan/superhoop",
+        actionLabel: "View source on GitHub",
       },
       {
         id: "slops",
         icon: "sticker",
         name: "SLOPS Sticker Booth",
         tagline: "Design your own stickers.",
+        previewLabel: "Project screenshot",
         image: {
           src: "/images/slops-sticker-booth.png",
           alt: "SLOPS sticker editor showing a pink typography preview beside text and font controls.",

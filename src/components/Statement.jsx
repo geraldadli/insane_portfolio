@@ -50,7 +50,6 @@ function PinnedStatement() {
         </div>
         <div className="statement-bottom">
           <span>Build, test, and improve.</span>
-          <span aria-hidden="true">SCROLL FOR PROJECTS ↓</span>
         </div>
       </div>
     </section>

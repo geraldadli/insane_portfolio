@@ -3,6 +3,24 @@ export default function Icon({ name = "arrow", ...props }) {
     arrow: <path d="M5 12h14M12 5l7 7-7 7" />,
     diagonal: <path d="M6 18 18 6M6 6h12v12" />,
     down: <path d="M12 4v16m-6-6 6 6 6-6" />,
+    dashboard: <path d="M3.5 3.5h7v7h-7zm10 0h7v7h-7zm-10 10h7v7h-7zm10 0h7v7h-7z" />,
+    folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />,
+    profile: (
+      <>
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 21v-1.5a7 7 0 0 1 14 0V21" />
+      </>
+    ),
+    code: <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16" />,
+    certificate: (
+      <>
+        <path d="M15 17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M7 7h8m-8 4h5" />
+        <circle cx="18" cy="14" r="3" />
+        <path d="M16 17v4l2-1.5 2 1.5v-4" />
+      </>
+    ),
+    mail: <path d="M3 6h18v12H3zM3 7l9 6 9-6" />,
+    chat: <path d="M21 11.5a8 8 0 0 1-8 8 8 8 0 0 1-3.8-.9L4 20l1.4-4.9A8 8 0 1 1 21 11.5Z" />,
     moon: <path d="M20.5 13.5A9 9 0 0 1 10.5 3.4 9 9 0 1 0 20.5 13.5Z" />,
     sun: (
       <>

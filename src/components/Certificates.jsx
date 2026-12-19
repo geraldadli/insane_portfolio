@@ -34,12 +34,10 @@ export default function Certificates() {
       <div className="container">
         <ScrollReveal className="section-heading">
           <div>
-            <p className="eyebrow">MY CERTIFICATIONS</p>
             <h2 id="certificates-title">
               Certificates<span className="accent">.</span>
             </h2>
           </div>
-          <p>Professional certificates <span>I’ve completed</span>.</p>
         </ScrollReveal>
         <div className="research-card-grid">
           {certificates.map((certificate, index) => (
