@@ -5,7 +5,7 @@ export default function About() {
     <section id="about" className="portfolio-profile" aria-labelledby="about-title">
       <article className="portfolio-info-card">
         <div className="portfolio-profile-identity">
-          <h1 id="about-title" className="portfolio-screen-title">Gerald Adli</h1>
+          <h1 id="about-title" className="portfolio-screen-title">About me</h1>
           <p className="portfolio-screen-subtitle">Data Science &amp; Applied AI</p>
         </div>
         <p>I build apps and research machine learning. I’m studying Computer Science at BINUS University and graduating in 2028.</p>

@@ -8,6 +8,7 @@ import "./styles/experiment.css";
 import "./styles/project-widget.css";
 import "./styles/portfolio-shell.css";
 import "./styles/portfolio-overview.css";
+import "./styles/park-theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

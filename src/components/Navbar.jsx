@@ -25,7 +25,7 @@ function Menu({ items, screen }) {
 
 export default function Navbar({ screen, title }) {
   const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme || "dark",
+    () => document.documentElement.dataset.theme || "light",
   );
 
   useEffect(() => {
@@ -45,9 +45,6 @@ export default function Navbar({ screen, title }) {
   return (
     <>
       <aside className="portfolio-sidebar">
-        <a className="portfolio-brand" href="#home" aria-label="Gerald Adli, overview">
-          Gerald Adli
-        </a>
         <nav className="portfolio-sidebar-links" aria-label="Portfolio navigation">
           <Menu items={navigation} screen={screen} />
         </nav>

@@ -27,32 +27,12 @@ a.overview-card:focus-visible {
   outline-offset: 3px;
 }
 
-.overview-tile-arrow {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--muted);
-  background: color-mix(in srgb, var(--text) 4%, var(--surface));
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--bg);
-}
-
 .overview-profile {
   grid-column: 1 / span 5;
   grid-row: 1;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  justify-content: center;
   padding: clamp(16px, 2vw, 24px);
   background:
     radial-gradient(ellipse at 90% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 66%),
@@ -72,12 +52,6 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
   color: var(--accent);
   font-size: 12px;
   font-weight: 620;
-}
-
-.overview-profile .overview-profile-detail {
-  margin-top: 6px;
-  color: var(--muted);
-  font-weight: 400;
 }
 
 .overview-feature {
@@ -122,16 +96,13 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
 .overview-feature-body {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: center;
   gap: 10px;
   padding: 16px clamp(16px, 2vw, 24px) 18px;
 }
 
-.overview-feature-body p {
-  margin-bottom: 3px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 560;
+.overview-feature-body > svg {
+  color: var(--accent);
 }
 
 .overview-feature-body h2 {
@@ -156,8 +127,7 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
   padding-inline: 4px;
 }
 
-.overview-projects-head h2,
-.overview-widget h2 {
+.overview-projects-head h2 {
   color: var(--text);
   font-size: 16px;
   font-weight: 660;
@@ -169,13 +139,17 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
   min-width: 44px;
   min-height: 34px;
   color: var(--accent);
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
+}
+
+.overview-projects-all:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .overview-project-list {
@@ -190,7 +164,7 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
 
 .overview-project-row {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-columns: 38px minmax(0, 1fr);
   align-items: center;
   gap: 9px;
   padding: 7px 4px;
@@ -200,6 +174,7 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
 
 .overview-project-row:hover {
   background: color-mix(in srgb, var(--text) 4%, var(--surface));
+  color: var(--accent);
 }
 
 .overview-project-row:focus-visible,
@@ -217,88 +192,86 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
   background: var(--section);
 }
 
-.overview-project-row strong,
-.overview-project-row span span {
-  display: block;
+.overview-project-row > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   line-height: 1.35;
-}
-
-.overview-project-row strong {
-  color: var(--text);
   font-size: 13px;
   font-weight: 620;
 }
 
-.overview-project-row span span,
-.overview-project-row > svg {
-  color: var(--muted);
-}
-
-.overview-project-row span span {
-  margin-top: 3px;
-  font-size: 11px;
-}
-
-.overview-widget {
-  grid-column: span 3;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 10px 4px;
-  padding: 14px;
-}
-
-.overview-widget > div {
+.overview-shortcuts {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--line);
 }
 
-.overview-widget .overview-tile-arrow {
-  width: 29px;
-  height: 29px;
+.overview-shortcut {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+  min-width: 0;
+  padding: 13px clamp(11px, 1.35vw, 19px);
+  background: var(--surface);
 }
 
-.overview-widget p {
-  margin-top: 3px;
+.overview-shortcut:hover {
+  background: color-mix(in srgb, var(--text) 5%, var(--surface));
+}
+
+.overview-shortcut:focus-visible {
+  outline-offset: -4px;
+}
+
+.overview-shortcut-label {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.overview-shortcut-label small {
+  display: block;
+  margin-top: 2px;
   color: var(--muted);
   font-size: 11px;
-  line-height: 1.35;
+  font-weight: 450;
 }
 
-.overview-widget-icon {
+.overview-shortcut-icon {
   display: grid;
+  flex: none;
   place-items: center;
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  color: var(--widget-ink, var(--accent));
-  background: color-mix(in srgb, var(--widget-ink, var(--accent)) 15%, var(--surface));
+  color: var(--shortcut-ink);
+  background: color-mix(in srgb, var(--shortcut-ink) 15%, var(--surface));
 }
 
-.overview-widget-research {
-  --widget-ink: #80c6f1;
+.overview-shortcut-research {
+  --shortcut-ink: #80c6f1;
 }
 
-.overview-widget-certificates {
-  --widget-ink: #d5b5f1;
+.overview-shortcut-certificates {
+  --shortcut-ink: #d5b5f1;
 }
 
-:root[data-theme="light"] .overview-widget-research {
-  --widget-ink: #286e9a;
+:root[data-theme="light"] .overview-shortcut-research {
+  --shortcut-ink: #286e9a;
 }
 
-:root[data-theme="light"] .overview-widget-certificates {
-  --widget-ink: #784497;
-}
-
-.overview-widget-contact {
-  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+:root[data-theme="light"] .overview-shortcut-certificates {
+  --shortcut-ink: #784497;
 }
 
 .overview-skills-logos {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 4px;
   min-height: 34px;
@@ -326,24 +299,20 @@ a.overview-card:is(:hover, :focus-visible) .overview-tile-arrow {
     min-height: clamp(135px, 36vw, 230px);
   }
 
-  .overview-widget {
-    grid-column: span 1;
+  .overview-shortcut {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
 @media (max-width: 360px) {
-  .overview-profile .overview-profile-detail {
-    font-size: 11px;
-  }
-
-  .overview-widget {
-    padding-inline: 11px;
+  .overview-shortcut-label {
+    font-size: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a.overview-card,
-  .overview-tile-arrow {
+  a.overview-card {
     transition: none;
   }
 }

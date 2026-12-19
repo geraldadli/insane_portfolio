@@ -1,0 +1,245 @@
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5e8c6;
+  --surface: #fff3d4;
+  --section: #eddeb7;
+  --text: #292125;
+  --muted: #544744;
+  --subtle: #453a35;
+  --line: #352930;
+  --accent: #355b30;
+  --button: #f0ca66;
+  --button-text: #292125;
+  --nav: #c7dfe6;
+  --park-rail: #c3d28e;
+  --park-select: #f3cc73;
+  --park-select-text: #302526;
+  --park-image-mat: #94b66e;
+  --park-shadow: #352930;
+  --park-outline: #251e24;
+  --park-display: "Arial Black", "Inter Editorial", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #24233a;
+  --surface: #37354d;
+  --section: #2c2a41;
+  --text: #fff0d5;
+  --muted: #d1c8c3;
+  --subtle: #eadfd7;
+  --line: #151318;
+  --accent: #f6cf74;
+  --button: #f6cf74;
+  --button-text: #292125;
+  --nav: #30344d;
+  --park-rail: #333e43;
+  --park-select: #c1d588;
+  --park-select-text: #252122;
+  --park-image-mat: #506e68;
+  --park-shadow: #121119;
+}
+
+::selection {
+  background: var(--park-select);
+  color: var(--park-select-text);
+}
+
+.portfolio-sidebar {
+  border-inline-end-width: 2px;
+  background: var(--park-rail);
+}
+
+.portfolio-topbar,
+.portfolio-dock {
+  backdrop-filter: none;
+}
+
+.portfolio-topbar {
+  border-block-end-width: 2px;
+}
+
+.portfolio-dock {
+  border-block-start-width: 2px;
+}
+
+.portfolio-theme {
+  border-width: 2px;
+  border-radius: .65rem;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--park-shadow);
+}
+
+.portfolio-sidebar-links a[aria-current],
+.portfolio-dock a[aria-current],
+.portfolio-profile-nav a[aria-current],
+.project-filter[aria-current="true"] {
+  border-color: var(--line);
+  background: var(--park-select);
+  color: var(--park-select-text);
+}
+
+.portfolio-overview {
+  --overview-radius: 1rem;
+  gap: clamp(.7rem, 1.4vw, 1.125rem);
+}
+
+.overview-card,
+.project-library,
+.project-detail,
+.portfolio-info-card,
+.portfolio-screen .research-paper,
+.portfolio-screen .certificate-card,
+.portfolio-screen .github-card {
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--park-shadow);
+}
+
+a.overview-card:hover {
+  border-color: var(--line);
+  box-shadow: 4px 4px 0 var(--park-shadow);
+}
+
+.overview-profile {
+  grid-area: 1 / 1 / 2 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: clamp(8.5rem, 12vw, 10.75rem);
+  padding: 0;
+  overflow: hidden;
+  border-color: var(--park-outline);
+  background: #1c1823;
+}
+
+.overview-profile-copy {
+  align-self: center;
+  padding: clamp(1rem, 2.6vw, 2rem);
+}
+
+.overview-profile h1 {
+  color: #fff3dc;
+  font-family: var(--park-display);
+  font-size: clamp(1.65rem, 4.6vw, 4.1rem);
+  font-weight: 900;
+  letter-spacing: -.075em;
+  line-height: .96;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.overview-profile p {
+  margin-block-start: .55rem;
+  color: #e5c477;
+  font-size: clamp(.69rem, 1.2vw, .85rem);
+  font-weight: 700;
+}
+
+.overview-profile-art {
+  min-width: 0;
+  border-inline-start: 2px solid #151318;
+  background: #a5c4a0 url("/images/park-banner.webp") center 55% / cover no-repeat;
+}
+
+:root[data-theme="dark"] .overview-profile-art {
+  filter: brightness(.78) saturate(.85);
+}
+
+.overview-feature {
+  grid-column: 6 / -1;
+  grid-row: 2;
+  background: var(--nav);
+}
+
+.overview-feature-media {
+  min-height: clamp(9rem, 14vw, 12rem);
+  border-bottom: 2px solid var(--line);
+  background: var(--park-image-mat);
+}
+
+.overview-feature-media img {
+  border: 2px solid var(--park-outline);
+  box-shadow: 3px 4px 0 #251e2470;
+}
+
+.overview-feature-body {
+  padding-block: .85rem;
+}
+
+.overview-feature-body h2,
+.overview-projects-head h2,
+.portfolio-screen-title,
+.portfolio-screen .section-heading h2,
+.project-explorer-header h2,
+.project-detail-heading {
+  font-family: var(--park-display);
+  font-weight: 900;
+  letter-spacing: -.055em;
+}
+
+.overview-feature-body > svg {
+  color: var(--text);
+}
+
+.overview-projects {
+  grid-row: 2;
+  align-content: center;
+}
+
+.overview-project-row img,
+.project-tile,
+.project-preview-tabs,
+.portfolio-profile-nav a {
+  border: 1px solid var(--line);
+}
+
+.overview-project-row:hover,
+.overview-shortcut:hover {
+  background: color-mix(in srgb, var(--park-select) 28%, var(--surface));
+  color: var(--text);
+}
+
+.overview-shortcuts {
+  gap: 2px;
+}
+
+.overview-shortcut-icon {
+  border: 1px solid var(--line);
+}
+
+.project-tile:focus-visible,
+.overview-shortcut:focus-visible,
+a.overview-card:focus-visible,
+.portfolio-theme:focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (max-width: 780px) {
+  .overview-profile,
+  .overview-feature,
+  .overview-projects {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .overview-profile {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    min-height: 6.45rem;
+  }
+
+  .overview-profile-copy {
+    padding: .85rem;
+  }
+
+  .overview-profile h1 {
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
+  }
+
+  .overview-profile p {
+    margin-block-start: .4rem;
+  }
+
+  .overview-feature-media {
+    min-height: clamp(7.5rem, 33vw, 11rem);
+  }
+}

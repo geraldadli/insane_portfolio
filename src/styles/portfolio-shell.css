@@ -12,7 +12,6 @@
   grid-template:
     "sidebar bar" var(--portfolio-bar)
     "sidebar content" 1fr
-    "sidebar footer" auto
     / 13rem minmax(0, 1fr);
   min-height: 100svh;
 }
@@ -28,17 +27,6 @@
   overflow-y: auto;
   border-inline-end: 1px solid var(--line);
   background: var(--surface);
-}
-
-.portfolio-brand {
-  display: flex;
-  align-items: center;
-  min-height: 2.4rem;
-  padding: .15rem .5rem;
-  margin-block-end: 1.65rem;
-  font-size: .95rem;
-  font-weight: 730;
-  letter-spacing: -.02em;
 }
 
 .portfolio-sidebar-links {
@@ -96,8 +84,7 @@
 }
 
 .portfolio-topbar-inner,
-.portfolio-content,
-.portfolio-footer {
+.portfolio-content {
   width: 100%;
   max-width: 90rem;
   margin-inline: auto;
@@ -151,13 +138,6 @@
   width: 100%;
   max-width: none;
   margin-inline: 0;
-}
-
-.portfolio-footer {
-  grid-area: footer;
-  padding-block: .6rem 1.25rem;
-  color: var(--muted);
-  font-size: .72rem;
 }
 
 .portfolio-screen .work-section,
@@ -431,10 +411,6 @@
     padding-inline: .6rem;
   }
 
-  .portfolio-brand {
-    display: none;
-  }
-
   .portfolio-sidebar-links a {
     justify-content: center;
     padding-inline: 0;
@@ -496,5 +472,25 @@
   .portfolio-info-grid,
   .portfolio-screen .research-card-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-sidebar-links a,
+  .portfolio-dock a,
+  .portfolio-profile-nav a,
+  .project-filter {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .portfolio-screen-enter {
+    animation: portfolio-screen-enter 220ms cubic-bezier(.2, .65, .3, 1);
+  }
+
+  @keyframes portfolio-screen-enter {
+    from {
+      opacity: .72;
+      transform: translateY(6px);
+    }
   }
 }

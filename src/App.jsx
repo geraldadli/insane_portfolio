@@ -33,13 +33,21 @@ function readScreen() {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState(readScreen);
+  const [{ screen, hasNavigated }, setNavigation] = useState(() => ({
+    screen: readScreen(),
+    hasNavigated: false,
+  }));
   const main = useRef(null);
   const previousScreen = useRef(null);
   const { title, Component } = screens[screen];
 
   useEffect(() => {
-    const syncScreen = () => setScreen(readScreen());
+    function syncScreen() {
+      const next = readScreen();
+      setNavigation((current) =>
+        current.screen === next ? current : { screen: next, hasNavigated: true },
+      );
+    }
     window.addEventListener("hashchange", syncScreen);
     window.addEventListener("popstate", syncScreen);
     return () => {
@@ -94,11 +102,14 @@ export default function App() {
             ))}
           </nav>
         )}
-        <div id={screen === "home" ? "home" : undefined} className={`portfolio-screen portfolio-screen-${screen}`}>
+        <div
+          key={screen}
+          id={screen === "home" ? "home" : undefined}
+          className={`portfolio-screen portfolio-screen-${screen}${hasNavigated ? " portfolio-screen-enter" : ""}`}
+        >
           <Component />
         </div>
       </main>
-      <footer className="portfolio-footer">© {new Date().getFullYear()} Gerald Adli</footer>
     </div>
   );
 }
